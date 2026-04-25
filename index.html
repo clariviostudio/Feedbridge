@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FeedBridge — Rescue Food, Feed Communities</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green: #1a5c38;
+  --green-mid: #2d7a50;
+  --green-light: #4caf78;
+  --green-pale: #e8f5ee;
+  --green-subtle: #f0faf4;
+  --amber: #e8853a;
+  --amber-pale: #fef3e8;
+  --red: #d93f3f;
+  --red-pale: #fdecea;
+  --surface: #ffffff;
+  --surface2: #f6f8f5;
+  --surface3: #edf2ea;
+  --border: rgba(26,92,56,0.12);
+  --border-solid: #d4e4da;
+  --text: #0e1f14;
+  --text2: #3a5c45;
+  --text3: #7a9e87;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.04);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--surface2);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  font-feature-settings: "cv01","cv03","cv04","cv11";
+}
+
+/* ── NAV ─────────────────────────── */
+nav {
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  position: sticky; top: 0; z-index: 200;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 9px; cursor: pointer;
+}
+.logo-mark {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(26,92,56,0.3);
+}
+.logo-mark svg { width: 18px; height: 18px; }
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--green);
+  letter-spacing: -0.03em;
+}
+.nav-tabs { display: flex; gap: 2px; }
+.nav-tab {
+  padding: 6px 14px;
+  border-radius: 9px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  font-family: var(--font-body);
+  letter-spacing: -0.015em;
+}
+.nav-tab:hover { background: var(--surface3); color: var(--text); }
+.nav-tab.active {
+  background: var(--green-pale);
+  color: var(--green);
+  font-weight: 600;
+}
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.btn {
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  font-family: var(--font-body);
+  letter-spacing: -0.02em;
+}
+.btn-primary {
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(26,92,56,0.25);
+}
+.btn-primary:hover { background: #12472b; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(26,92,56,0.35); }
+.btn-primary:active { transform: translateY(0); }
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border-solid);
+  color: var(--text2);
+}
+.btn-outline:hover { background: var(--surface3); border-color: var(--green-light); color: var(--green); }
+.btn-sm { padding: 6px 13px; font-size: 0.815rem; }
+.btn-amber { background: var(--amber); color: #fff; box-shadow: 0 2px 8px rgba(232,133,58,0.3); }
+.btn-amber:hover { background: #d4712e; transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--text3); font-size: 0.83rem; cursor: pointer; border: none; font-family: var(--font-body); transition: color 0.15s; }
+.btn-ghost:hover { color: var(--green); }
+.btn-white { background: #fff; color: var(--green); font-weight: 700; box-shadow: 0 2px 12px rgba(0,0,0,0.15); }
+.btn-white:hover { background: var(--green-pale); transform: translateY(-1px); }
+.btn-glass { background: rgba(255,255,255,0.18); color: #fff; border: 1.5px solid rgba(255,255,255,0.35); backdrop-filter: blur(8px); }
+.btn-glass:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
+
+/* ── PAGES ─────────────────────────── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── HERO ─────────────────────────── */
+.hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 20%, rgba(76,175,120,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 10% 80%, rgba(26,92,56,0.25) 0%, transparent 50%),
+    linear-gradient(145deg, #0d3320 0%, #1a5c38 45%, #2d7a50 80%, #4caf78 100%);
+  padding: 72px 2rem 96px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hero-noise {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.5; pointer-events: none;
+}
+.hero-orb1 {
+  position: absolute; top: -80px; right: -80px;
+  width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(76,175,120,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-orb2 {
+  position: absolute; bottom: -60px; left: -60px;
+  width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 6px 16px; border-radius: 99px;
+  font-size: 0.79rem; letter-spacing: 0.03em;
+  margin-bottom: 1.5rem; font-weight: 500;
+  backdrop-filter: blur(8px);
+}
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #7dffaa;
+  box-shadow: 0 0 6px #7dffaa;
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.15rem;
+  letter-spacing: -0.04em;
+}
+.hero h1 em { font-style: normal; color: #a8f0c4; }
+.hero-sub {
+  font-size: 1.06rem;
+  opacity: 0.85;
+  max-width: 500px;
+  margin: 0 auto 2.2rem;
+  line-height: 1.8;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ── STATS BAR ─────────────────────── */
+.stats-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-solid);
+  padding: 20px 2rem;
+  display: flex; justify-content: center; flex-wrap: wrap;
+}
+.stat-item { text-align: center; padding: 0 2.5rem; }
+.stat-item + .stat-item { border-left: 1px solid var(--border-solid); }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.stat-label { font-size: 0.73rem; color: var(--text3); margin-top: 5px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ── MAIN ─────────────────────────── */
+.main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+/* ── SECTION HEADER ─────────────────── */
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+.section-sub { font-size: 0.81rem; color: var(--text3); margin-top: 3px; letter-spacing: -0.005em; }
+
+/* ── FILTERS ─────────────────────────── */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.filter-chip {
+  padding: 7px 16px;
+  border-radius: 99px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid var(--border-solid);
+  background: var(--surface);
+  color: var(--text2);
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  letter-spacing: -0.015em;
+  box-shadow: var(--shadow-sm);
+}
+.filter-chip:hover { border-color: var(--green-light); color: var(--green); transform: translateY(-1px); }
+.filter-chip.active {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+  box-shadow: 0 3px 12px rgba(26,92,56,0.25);
+  transform: translateY(-1px);
+}
+
+/* ── FOOD GRID ─────────────────────── */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+/* ── FOOD CARD ─────────────────────── */
+.food-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-solid);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.28s ease;
+  box-shadow: var(--shadow-sm);
+}
+.food-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+.food-card-img {
+  width: 100%; height: 174px;
+  position: relative; overflow: hidden;
+  background: var(--surface3);
+}
+.food-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.food-card:hover .food-card-img img { transform: scale(1.04); }
+.food-card-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.22) 0%, transparent 50%);
+}
+.urgency-badge {
+  position: absolute; top: 12px; right: 12px;
+  padding: 5px 11px; border-radius: 99px;
+  font-size: 0.74rem; font-weight: 600;
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.01em;
+}
+.urgency-critical { background: rgba(217,63,63,0.92); color: #fff; }
+.urgency-soon { background: rgba(232,133,58,0.92); color: #fff; }
+.urgency-ok { background: rgba(255,255,255,0.88); color: var(--green); }
+.food-card-body { padding: 1.1rem 1.1rem 1rem; }
+.food-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.97rem;
+  margin-bottom: 4px;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+.food-card-rest {
+  font-size: 0.79rem;
+  color: var(--text3);
+  margin-bottom: 9px;
+  display: flex; align-items: center; gap: 4px;
+  letter-spacing: -0.005em;
+}
+.food-card-meta {
+  display: flex; gap: 10px;
+  font-size: 0.76rem;
+  color: var(--text3);
+  margin-bottom: 13px;
+  flex-wrap: wrap;
+}
+.meta-tag {
+  display: flex; align-items: center; gap: 4px;
+  background: var(--surface3);
+  padding: 3px 9px; border-radius: 6px;
+  font-weight: 500;
+}
+.food-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.qty-badge {
+  background: var(--green-pale);
+  color: var(--green);
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.book-btn {
+  background: var(--green);
+  color: #fff;
+  padding: 8px 17px;
+  border-radius: 9px;
+  border: none;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 8px rgba(26,92,56,0.2);
+}
+.book-btn:hover { background: #12472b; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,92,56,0.3); }
+.book-btn:active { transform: translateY(0); }
+.book-btn:disabled { background: var(--border-solid); color: var(--text3); cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ── POST FORM ─────────────────────── */
+.post-form-card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-solid);
+  padding: 2.2rem;
+  max-width: 580px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-md);
+}
+.post-form-card h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.04em;
+}
+.post-form-card > p { color: var(--text3); font-size: 0.875rem; margin-bottom: 1.6rem; line-height: 1.65; letter-spacing: -0.005em; }
+.form-group { margin-bottom: 1.15rem; }
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text2);
+  margin-bottom: 6px;
+  display: block;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--surface);
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  -webkit-appearance: none;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--green-light);
+  box-shadow: 0 0 0 3px rgba(76,175,120,0.12);
+}
+.form-textarea { resize: vertical; min-height: 85px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.emoji-picker { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.emoji-opt {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: var(--surface3);
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-size: 1.4rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+.emoji-opt:hover { transform: scale(1.1); }
+.emoji-opt.selected { border-color: var(--green); background: var(--green-pale); transform: scale(1.08); }
+.emoji-opt img { width: 26px; height: 26px; object-fit: contain; display: block; pointer-events: none; }
+
+/* ── DASHBOARD ─────────────────────── */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 2rem;
+}
+.dash-card {
+  background: var(--surface);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-md);
+  padding: 1.3rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dash-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.dash-card-icon {
+  width: 38px; height: 38px;
+  background: var(--green-pale);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+}
+.dash-card-icon svg { width: 18px; height: 18px; color: var(--green); }
+.dash-card-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.dash-card-label { font-size: 0.73rem; color: var(--text3); margin-top: 5px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ── LISTINGS TABLE ─────────────────── */
+.listings-section {
+  background: var(--surface);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.listings-header {
+  padding: 1.1rem 1.3rem;
+  border-bottom: 1px solid var(--border-solid);
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface2);
+}
+.listings-header span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text);
+  font-size: 0.93rem;
+  letter-spacing: -0.03em;
+}
+.listing-row {
+  padding: 1rem 1.3rem;
+  border-bottom: 1px solid var(--border-solid);
+  display: flex; align-items: center; gap: 14px;
+  transition: background 0.15s;
+}
+.listing-row:hover { background: var(--surface2); }
+.listing-row:last-child { border-bottom: none; }
+.listing-thumb {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--surface3);
+}
+.listing-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.listing-info { flex: 1; }
+.listing-name { font-weight: 600; font-size: 0.88rem; color: var(--text); letter-spacing: -0.015em; line-height: 1.4; }
+.listing-sub { font-size: 0.74rem; color: var(--text3); margin-top: 3px; letter-spacing: -0.005em; }
+.status-pill {
+  padding: 4px 11px; border-radius: 99px;
+  font-size: 0.74rem; font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.status-active { background: var(--green-pale); color: var(--green); }
+.status-collected { background: #ebebeb; color: #888; }
+.status-expired { background: var(--red-pale); color: var(--red); }
+
+/* ── MODAL ─────────────────────────── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+  z-index: 300;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  max-width: 420px;
+  width: 90%;
+  border: 1px solid var(--border-solid);
+  box-shadow: var(--shadow-lg);
+  animation: modal-in 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.22rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.04em;
+}
+.modal p { font-size: 0.875rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.3rem; letter-spacing: -0.005em; }
+.modal-meta {
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  margin-bottom: 1.3rem;
+  border: 1px solid var(--border-solid);
+}
+.modal-meta div { display: flex; justify-content: space-between; padding: 4px 0; }
+.modal-meta .label { color: var(--text3); font-size: 0.8rem; letter-spacing: 0.02em; text-transform: uppercase; }
+.modal-meta .value { font-weight: 600; color: var(--text); font-size: 0.84rem; letter-spacing: -0.01em; }
+.modal-actions { display: flex; gap: 10px; }
+
+/* ── THANK YOU WALL ─────────────────── */
+.thanks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
+.thanks-card {
+  background: var(--surface);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.thanks-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.thanks-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.thanks-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-pale) 0%, var(--green-subtle) 100%);
+  border: 2px solid var(--border-solid);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.8rem;
+  color: var(--green);
+  font-family: var(--font-display);
+}
+.thanks-name { font-weight: 600; font-size: 0.875rem; color: var(--text); letter-spacing: -0.015em; }
+.thanks-org { font-size: 0.72rem; color: var(--text3); letter-spacing: 0.01em; }
+.thanks-msg { font-size: 0.84rem; color: var(--text2); line-height: 1.7; letter-spacing: -0.005em; }
+.thanks-rest { font-size: 0.73rem; color: var(--green); margin-top: 10px; font-weight: 600; display: flex; align-items: center; gap: 4px; letter-spacing: -0.005em; }
+.verified-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  background: #e0f4f5; color: #0a7075;
+  padding: 2px 8px; border-radius: 99px;
+  font-size: 0.71rem; font-weight: 600;
+}
+
+/* ── IMAGE UPLOAD ────────────────────── */
+.upload-zone {
+  border: 2px dashed var(--border-solid);
+  border-radius: var(--radius-md);
+  background: var(--surface2);
+  padding: 2rem 1.2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  position: relative;
+  overflow: hidden;
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: var(--green-light);
+  background: var(--green-subtle);
+}
+.upload-zone.drag-over { transform: scale(1.01); }
+.upload-zone-icon {
+  width: 48px; height: 48px;
+  background: var(--green-pale);
+  border-radius: 14px;
+  margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.upload-zone-icon svg { width: 22px; height: 22px; color: var(--green); }
+.upload-zone h4 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  letter-spacing: -0.03em;
+}
+.upload-zone p {
+  font-size: 0.77rem;
+  color: var(--text3);
+  margin: 0;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+.upload-zone p span {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(26,92,56,0.3);
+}
+.upload-zone input[type="file"] {
+  position: absolute; inset: 0;
+  opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+/* Preview state */
+.upload-preview {
+  display: none;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--green-light);
+  box-shadow: 0 4px 16px rgba(26,92,56,0.12);
+}
+.upload-preview img {
+  width: 100%; height: 200px;
+  object-fit: cover; display: block;
+}
+.upload-preview-bar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+  padding: 16px 14px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.upload-preview-name {
+  font-size: 0.8rem; font-weight: 600; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70%;
+}
+.upload-remove-btn {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #fff;
+  padding: 4px 11px; border-radius: 99px;
+  font-size: 0.75rem; font-weight: 600;
+  cursor: pointer; font-family: var(--font-body);
+  transition: background 0.15s;
+  backdrop-filter: blur(6px);
+  flex-shrink: 0;
+}
+.upload-remove-btn:hover { background: rgba(217,63,63,0.6); }
+.auth-tabs {
+  display: flex; gap: 0; margin-bottom: 1.5rem;
+  background: var(--surface3);
+  border-radius: 10px;
+  padding: 3px;
+}
+.auth-tab {
+  flex: 1; text-align: center; padding: 8px;
+  font-weight: 600; font-size: 0.85rem;
+  cursor: pointer; border: none;
+  background: transparent; color: var(--text3);
+  border-radius: 8px; transition: all 0.2s ease;
+  font-family: var(--font-body);
+  letter-spacing: -0.015em;
+}
+.auth-tab.active { background: var(--surface); color: var(--green); box-shadow: var(--shadow-sm); }
+
+/* ── TOAST ─────────────────────────── */
+.toast {
+  position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-20px);
+  background: var(--text);
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: 99px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+  z-index: 999;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: -0.015em;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── EMPTY STATE ─────────────────────── */
+.empty-state { text-align: center; padding: 3.5rem 2rem; color: var(--text3); }
+.empty-state .empty-icon { font-size: 2.8rem; margin-bottom: 1rem; opacity: 0.6; }
+.empty-state p { font-size: 0.9rem; }
+
+/* ── SCROLL REVEAL ─────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.08s; }
+.reveal-d2 { transition-delay: 0.16s; }
+.reveal-d3 { transition-delay: 0.24s; }
+.reveal-d4 { transition-delay: 0.32s; }
+
+/* ── PAGE TITLE ─────────────────────── */
+.page-title-block { margin-bottom: 1.8rem; }
+.page-title-block h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  color: var(--text);
+  letter-spacing: -0.04em;
+}
+.page-title-block p { color: var(--text3); font-size: 0.875rem; margin-top: 4px; letter-spacing: -0.005em; line-height: 1.6; }
+
+/* ── HOW IT WORKS STRIP ─────────────── */
+.how-strip {
+  background: linear-gradient(135deg, var(--green-subtle) 0%, #fff 100%);
+  border-top: 1px solid var(--border-solid);
+  border-bottom: 1px solid var(--border-solid);
+  padding: 2.5rem 2rem;
+}
+.how-inner { max-width: 960px; margin: 0 auto; }
+.how-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  margin-bottom: 1.8rem;
+}
+.how-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+.how-step { text-align: center; }
+.how-step-icon {
+  width: 52px; height: 52px;
+  background: var(--green);
+  border-radius: 16px;
+  margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(26,92,56,0.3);
+}
+.how-step-icon svg { width: 22px; height: 22px; color: #fff; }
+.how-step-num {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--green-light);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.how-step h4 {
+  font-family: var(--font-display);
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+.how-step p { font-size: 0.79rem; color: var(--text3); line-height: 1.65; letter-spacing: -0.005em; }
+
+/* ── HAMBURGER MENU (mobile) ─────────── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  z-index: 210;
+}
+.nav-hamburger:hover { background: var(--surface3); }
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── MOBILE DRAWER ───────────────────── */
+.mobile-drawer {
+  display: none;
+  position: fixed;
+  top: 62px;
+  left: 0; right: 0;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-solid);
+  padding: 1rem 1.2rem 1.4rem;
+  z-index: 199;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-8px);
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.34,1.56,0.64,1);
+}
+.mobile-drawer.open {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+.mobile-drawer .nav-tab {
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  font-size: 0.95rem;
+  border-radius: 10px;
+}
+.mobile-drawer-divider {
+  height: 1px;
+  background: var(--border-solid);
+  margin: 6px 0;
+}
+.mobile-drawer-auth {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.mobile-drawer-auth .btn { flex: 1; text-align: center; padding: 10px; font-size: 0.9rem; }
+
+/* ══ TABLET (≤ 900px) ═══════════════════════════════ */
+@media (max-width: 900px) {
+  .food-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .dash-grid { grid-template-columns: repeat(2, 1fr); }
+  .how-steps { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  .main { padding: 1.4rem; }
+  .post-form-card { max-width: 100%; }
+}
+
+/* ══ MOBILE (≤ 640px) ═══════════════════════════════ */
+@media (max-width: 640px) {
+
+  /* NAV */
+  nav { padding: 0 1rem; height: 58px; }
+  .nav-tabs { display: none; }
+  .nav-right { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-logo-text { font-size: 1rem; }
+
+  /* HERO */
+  .hero { padding: 48px 1.1rem 64px; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.8rem); letter-spacing: -0.03em; }
+  .hero-sub { font-size: 0.95rem; line-height: 1.7; }
+  .hero-btns { flex-direction: column; align-items: center; gap: 10px; }
+  .hero-btns .btn { width: 100%; max-width: 320px; padding: 13px 20px; font-size: 0.92rem; }
+  .hero-badge { font-size: 0.74rem; padding: 5px 13px; }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .stat-item {
+    padding: 14px 10px;
+    border-left: none !important;
+    border-bottom: 1px solid var(--border-solid);
+  }
+  .stat-item:nth-child(odd) { border-right: 1px solid var(--border-solid); }
+  .stat-num { font-size: 1.5rem; }
+  .stat-label { font-size: 0.66rem; }
+
+  /* MAIN CONTENT */
+  .main { padding: 1rem; }
+
+  /* SECTION HEADER */
+  .section-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .section-title { font-size: 1.1rem; }
+
+  /* FILTERS — horizontal scroll */
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    gap: 7px;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter-chip { flex-shrink: 0; white-space: nowrap; font-size: 0.78rem; padding: 6px 13px; }
+
+  /* FOOD GRID — single column */
+  .food-grid { grid-template-columns: 1fr; gap: 12px; }
+  .food-card-img { height: 180px; }
+  .food-card-body { padding: 1rem; }
+
+  /* HOW IT WORKS */
+  .how-strip { padding: 1.8rem 1rem; }
+  .how-steps { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .how-title { font-size: 1.15rem; margin-bottom: 1.3rem; }
+  .how-step-icon { width: 44px; height: 44px; }
+  .how-step h4 { font-size: 0.85rem; }
+  .how-step p { font-size: 0.75rem; }
+
+  /* POST FORM */
+  .post-form-card { padding: 1.4rem 1.1rem; border-radius: var(--radius-lg); }
+  .post-form-card h2 { font-size: 1.3rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-input, .form-select, .form-textarea { font-size: 16px; } /* prevents iOS zoom */
+
+  /* DASHBOARD */
+  .dash-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dash-card { padding: 1rem; }
+  .dash-card-num { font-size: 1.6rem; }
+  .page-title-block h2 { font-size: 1.3rem; }
+
+  /* LISTINGS */
+  .listing-row { flex-wrap: wrap; gap: 10px; }
+  .listing-info { flex: 1 1 60%; }
+
+  /* THANKS WALL */
+  .thanks-grid { grid-template-columns: 1fr; gap: 12px; }
+
+  /* MODAL */
+  .modal {
+    padding: 1.4rem 1.2rem;
+    border-radius: var(--radius-lg);
+    max-width: 100%;
+    width: calc(100% - 2rem);
+    margin: auto 1rem;
+  }
+  .modal h3 { font-size: 1.1rem; }
+  .modal-actions { flex-direction: column; gap: 8px; }
+  .modal-actions .btn { width: 100%; text-align: center; padding: 12px; }
+
+  /* EMOJI PICKER */
+  .emoji-picker { gap: 8px; }
+  .emoji-opt { width: 42px; height: 42px; font-size: 1.25rem; }
+
+  /* TOAST */
+  .toast {
+    font-size: 0.8rem;
+    padding: 9px 18px;
+    max-width: calc(100vw - 2rem);
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* UPLOAD ZONE */
+  .upload-zone { padding: 1.5rem 1rem; }
+
+  /* BUTTONS */
+  .btn-sm { padding: 8px 14px; font-size: 0.8rem; }
+}
+
+/* ══ SMALL MOBILE (≤ 380px) ════════════════════════ */
+@media (max-width: 380px) {
+  .hero h1 { font-size: 1.9rem; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .how-steps { grid-template-columns: 1fr; }
+  .stat-item { padding: 12px 8px; }
+  .nav-tab { font-size: 0.85rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 17h16M4 17V9a2 2 0 012-2h2m8 0h2a2 2 0 012 2v8M8 7V5a1 1 0 011-1h6a1 1 0 011 1v2M10 12h4"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">FeedBridge</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">Browse</button>
+    <button class="nav-tab" onclick="showPage('post')">Post Food</button>
+    <button class="nav-tab" onclick="showPage('dashboard')">Dashboard</button>
+    <button class="nav-tab" onclick="showPage('thanks')">Thank You Wall</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn btn-outline btn-sm" onclick="openAuth('login')">Log in</button>
+    <button class="btn btn-primary btn-sm" onclick="openAuth('signup')">Sign up</button>
+  </div>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobile-drawer">
+  <button class="nav-tab active" onclick="showPage('home');closeDrawer()">Browse</button>
+  <button class="nav-tab" onclick="showPage('post');closeDrawer()">Post Food</button>
+  <button class="nav-tab" onclick="showPage('dashboard');closeDrawer()">Dashboard</button>
+  <button class="nav-tab" onclick="showPage('thanks');closeDrawer()">Thank You Wall</button>
+  <div class="mobile-drawer-divider"></div>
+  <div class="mobile-drawer-auth">
+    <button class="btn btn-outline" onclick="openAuth('login');closeDrawer()">Log in</button>
+    <button class="btn btn-primary" onclick="openAuth('signup');closeDrawer()">Sign up</button>
+  </div>
+</div>
+
+<!-- ══ HOME PAGE ════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-orb1"></div>
+    <div class="hero-orb2"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Live in Pimpri-Chinchwad &amp; Pune
+      </div>
+      <h1>Good Food.<br/><em>Right Here.</em></h1>
+      <p class="hero-sub">Restaurants near you have surplus food ready for pickup — tonight. Free, fresh, and just a few taps away.</p>
+      <div class="hero-btns">
+        <button class="btn btn-white" onclick="document.querySelector('.main').scrollIntoView({behavior:'smooth'})">See What's Available</button>
+        <button class="btn btn-glass" onclick="showPage('post')">I Have Surplus Food →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" id="stat-meals">342</div>
+      <div class="stat-label">Meals Rescued</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-kg">128<span style="font-size:1rem;font-weight:600">kg</span></div>
+      <div class="stat-label">Food Saved</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-co2">64<span style="font-size:1rem;font-weight:600">kg</span></div>
+      <div class="stat-label">Emissions Prevented</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-rest">18</div>
+      <div class="stat-label">Restaurants On Board</div>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <div class="how-strip">
+    <div class="how-inner">
+      <div class="how-title reveal">Four Steps to Zero Waste</div>
+      <div class="how-steps">
+        <div class="how-step reveal reveal-d1">
+          <div class="how-step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM12 6v6l4 2"/></svg>
+          </div>
+          <span class="how-step-num">Step 01</span>
+          <h4>Restaurant Lists Food</h4>
+          <p>Name, quantity, pickup window. Done in 60 seconds — no paperwork, no fuss.</p>
+        </div>
+        <div class="how-step reveal reveal-d2">
+          <div class="how-step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <span class="how-step-num">Step 02</span>
+          <h4>You Find It Fast</h4>
+          <p>Browse what's nearby right now — filter by type, time, or how urgent the pickup is.</p>
+        </div>
+        <div class="how-step reveal reveal-d3">
+          <div class="how-step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+          </div>
+          <span class="how-step-num">Step 03</span>
+          <h4>Reserve &amp; Collect</h4>
+          <p>Tap Reserve, head to the restaurant, pick it up. Zero cost. No questions asked.</p>
+        </div>
+        <div class="how-step reveal reveal-d4">
+          <div class="how-step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <span class="how-step-num">Step 04</span>
+          <h4>Say Thank You</h4>
+          <p>A short message on the wall shows restaurants the real impact of their generosity.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Listings -->
+  <div class="main">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-title">Available Tonight</div>
+        <div class="section-sub">Fresh surplus food near you — pickup before it's gone</div>
+      </div>
+    </div>
+
+    <div class="filters reveal">
+      <div class="filter-chip active" onclick="setFilter(this,'all')">All Food</div>
+      <div class="filter-chip" onclick="setFilter(this,'veg')">🥗 Veg</div>
+      <div class="filter-chip" onclick="setFilter(this,'nonveg')">🍗 Non-Veg</div>
+      <div class="filter-chip" onclick="setFilter(this,'sweets')">🍮 Sweets</div>
+      <div class="filter-chip" onclick="setFilter(this,'bakery')">🥐 Bakery</div>
+      <div class="filter-chip" onclick="setFilter(this,'urgent')">⚡ Expiring Soon</div>
+    </div>
+
+    <div class="food-grid" id="food-grid"></div>
+  </div>
+
+</div>
+
+<!-- ══ POST PAGE ═════════════════════════════════ -->
+<div id="page-post" class="page">
+  <div class="main" style="padding-top:2.5rem">
+    <div class="post-form-card">
+      <h2>List Surplus Food</h2>
+      <p>Got food left over tonight? Tell the community what you have. Pickup window, quantity, address — takes under a minute.</p>
+
+      <div class="form-group">
+        <label class="form-label">Food Name</label>
+        <input type="text" class="form-input" id="f-name" placeholder="e.g. Dal Makhani + Jeera Rice"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Food Icon</label>
+        <div class="emoji-picker" id="emoji-picker">
+          <div class="emoji-opt selected" onclick="selectEmoji(this,'🍛')" title="Curry"><img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f35b.png" alt="🍛"/></div>
+          <div class="emoji-opt" onclick="selectEmoji(this,'🍱')" title="Bento"><img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f371.png" alt="🍱"/></div>
+          <div class="emoji-opt" onclick="selectEmoji(this,'🍕')" title="Pizza"><img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f355.png" alt="🍕"/></div>
+          <div class="emoji-opt" onclick="selectEmoji(this,'🥗')" title="Salad"><img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f957.png" alt="🥗"/></div>
+          <div class="emoji-opt" onclick="selectEmoji(this,'🍰')" title="Cake"><img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f370.png" alt="🍰"/></div>
+          <div class="emoji-opt" onclick="selectEmoji(this,'🥐')" title="Croissant"><img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f950.png" alt="🥐"/></div>
+          <div class="emoji-opt" onclick="selectEmoji(this,'🍗')" title="Chicken"><img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f357.png" alt="🍗"/></div>
+          <div class="emoji-opt" onclick="selectEmoji(this,'🍜')" title="Noodles"><img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f35c.png" alt="🍜"/></div>
+        </div>
+      </div>
+
+      <!-- ── IMAGE UPLOAD ── -->
+      <div class="form-group">
+        <label class="form-label">Food Photo <span style="color:var(--text3);font-weight:400">(optional but recommended)</span></label>
+        <!-- Drop zone (shown when no image) -->
+        <div class="upload-zone" id="upload-zone">
+          <div class="upload-zone-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </div>
+          <h4>Drop a photo here</h4>
+          <p>or <span>browse your device</span> — JPG, PNG, WEBP up to 10 MB</p>
+          <input type="file" id="f-img" accept="image/*" onchange="handleImageUpload(event)"/>
+        </div>
+        <!-- Preview (shown after upload) -->
+        <div class="upload-preview" id="upload-preview">
+          <img id="upload-preview-img" src="" alt="Food preview"/>
+          <div class="upload-preview-bar">
+            <span class="upload-preview-name" id="upload-preview-name">photo.jpg</span>
+            <button class="upload-remove-btn" onclick="removeUploadedImage()">✕ Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Quantity (servings)</label>
+          <input type="number" class="form-input" id="f-qty" placeholder="e.g. 15" min="1"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="f-cat">
+            <option value="veg">Vegetarian</option>
+            <option value="nonveg">Non-Veg</option>
+            <option value="sweets">Sweets / Desserts</option>
+            <option value="bakery">Bakery</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Pickup From</label>
+          <input type="time" class="form-input" id="f-from"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pickup Until</label>
+          <input type="time" class="form-input" id="f-until"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Restaurant Name</label>
+        <input type="text" class="form-input" id="f-rest" placeholder="e.g. Spice Garden, Pimpri"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Address / Location</label>
+        <input type="text" class="form-input" id="f-addr" placeholder="e.g. Sector 23, Pimpri-Chinchwad"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes <span style="color:var(--text3);font-weight:400">(optional)</span></label>
+        <textarea class="form-textarea" id="f-notes" placeholder="Allergens, packaging, serving tips — anything collectors should know…"></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:13px;font-size:0.95rem;border-radius:12px;" onclick="postFood()">
+        Publish Listing →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD PAGE ═══════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <div class="main" style="padding-top:2.5rem">
+    <div class="page-title-block">
+      <h2>Your Impact Dashboard</h2>
+      <p>Every listing you post becomes a meal someone needed.</p>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card">
+        <div class="dash-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v4H3zM3 7v13h18V7"/><path d="M9 11h6M9 15h6"/></svg>
+        </div>
+        <div class="dash-card-num" id="d-total">0</div>
+        <div class="dash-card-label">Listings Published</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="dash-card-num" id="d-collected">0</div>
+        <div class="dash-card-label">Pickups Completed</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M8 12s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+        </div>
+        <div class="dash-card-num" id="d-kg">0<span style="font-size:1rem">kg</span></div>
+        <div class="dash-card-label">Food Kept Out of Bins</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="dash-card-num" id="d-co2">0<span style="font-size:1rem">kg</span></div>
+        <div class="dash-card-label">CO₂ Prevented</div>
+      </div>
+    </div>
+    <div class="listings-section">
+      <div class="listings-header">
+        <span>Active Listings</span>
+        <button class="btn btn-primary btn-sm" onclick="showPage('post')">+ New Listing</button>
+      </div>
+      <div id="my-listings">
+        <div class="empty-state">
+          <div class="empty-icon">📋</div>
+          <p>Nothing listed yet — your first post is just a minute away.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ THANK YOU WALL ═══════════════════════════ -->
+<div id="page-thanks" class="page">
+  <div class="main" style="padding-top:2.5rem">
+    <div class="section-header" style="margin-bottom:1.8rem">
+      <div>
+        <div class="section-title" style="font-size:1.5rem">Thank You Wall</div>
+        <div class="section-sub">Real words from people whose evening got a little better because of you</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openThanks()">+ Add Thank You</button>
+    </div>
+    <div class="thanks-grid" id="thanks-grid"></div>
+  </div>
+</div>
+
+<!-- ══ BOOKING MODAL ════════════════════════════ -->
+<div class="modal-overlay" id="book-modal">
+  <div class="modal">
+    <h3 id="bm-title">Reserve Food</h3>
+    <p>You're claiming this portion. Head to the restaurant within the pickup window — they'll have it ready for you.</p>
+    <div class="modal-meta">
+      <div><span class="label">Restaurant</span><span class="value" id="bm-rest">—</span></div>
+      <div><span class="label">Quantity</span><span class="value" id="bm-qty">—</span></div>
+      <div><span class="label">Pickup Window</span><span class="value" id="bm-time">—</span></div>
+      <div><span class="label">Address</span><span class="value" id="bm-addr">—</span></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('book-modal')">Cancel</button>
+      <button class="btn btn-primary" style="flex:1" onclick="confirmBook()">Yes, Reserve It</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AUTH MODAL ════════════════════════════════ -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Log In</button>
+      <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+    </div>
+    <div id="auth-login">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="login-email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="login-pass" placeholder="••••••••"/>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:0.5rem;padding:11px" onclick="fakeLogin()">Log In</button>
+      <div style="text-align:center;margin-top:1rem">
+        <button class="btn-ghost" onclick="fakeGoogleAuth()">Continue with Google →</button>
+      </div>
+    </div>
+    <div id="auth-signup" style="display:none">
+      <div class="form-group">
+        <label class="form-label">I am a…</label>
+        <select class="form-select">
+          <option>Restaurant / Food Business</option>
+          <option>NGO / Charity</option>
+          <option>Individual</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-input" placeholder="Your name or organisation"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" placeholder="••••••••"/>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:0.5rem;padding:11px" onclick="fakeLogin()">Create Account</button>
+      <div style="text-align:center;margin-top:1rem">
+        <button class="btn-ghost" onclick="fakeGoogleAuth()">Sign up with Google →</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:1.2rem">
+      <button class="btn-ghost" onclick="closeModal('auth-modal')">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ THANKS MODAL ══════════════════════════════ -->
+<div class="modal-overlay" id="thanks-modal">
+  <div class="modal">
+    <h3>Share Your Gratitude</h3>
+    <p>Let a restaurant know the difference they made. A few genuine words go a long way.</p>
+    <div class="form-group">
+      <label class="form-label">Your Name / Organisation</label>
+      <input type="text" class="form-input" id="t-name" placeholder="e.g. Sneha NGO"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Restaurant Name</label>
+      <input type="text" class="form-input" id="t-rest" placeholder="e.g. Spice Garden"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your Message</label>
+      <textarea class="form-textarea" id="t-msg" placeholder="What happened when the food reached you? How did it help?"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('thanks-modal')">Cancel</button>
+      <button class="btn btn-primary" style="flex:1" onclick="submitThanks()">Post Thank You</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══ STATE ═══════════════════════════════════════
+let currentFilter = 'all';
+let selectedEmoji = '🍛';
+let currentBooking = null;
+
+const listings = [
+  {
+    id:1, name:'Dal Makhani + Jeera Rice', emoji:'🍛',
+    img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80',
+    restaurant:'Spice Garden', category:'veg', qty:20,
+    from:'18:00', until:'20:30', address:'Sector 23, Pimpri',
+    notes:'No allergens. Packed in containers.', collected:false, minutesLeft:95
+  },
+  {
+    id:2, name:'Butter Chicken + Naan', emoji:'🍗',
+    img:'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500&q=80',
+    restaurant:'Punjab Da Dhaba', category:'nonveg', qty:12,
+    from:'19:00', until:'21:00', address:'Morwadi, Pimpri-Chinchwad',
+    notes:'Mildly spicy.', collected:false, minutesLeft:52
+  },
+  {
+    id:3, name:'Assorted Pastries & Croissants', emoji:'🥐',
+    img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=80',
+    restaurant:'French Boulangerie', category:'bakery', qty:30,
+    from:'17:30', until:'19:30', address:'Dapodi, Pune',
+    notes:'Best before today evening.', collected:false, minutesLeft:23
+  },
+  {
+    id:4, name:'Pav Bhaji & Butter Pav', emoji:'🍛',
+    img:'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&q=80',
+    restaurant:'Mithai Bhandar', category:'veg', qty:50,
+    from:'20:00', until:'22:00', address:'Nigdi, Pune',
+    notes:'Fresh batch. Extra butter on the side.', collected:false, minutesLeft:140
+  },
+  {
+    id:5, name:'Veg Biryani', emoji:'🍱',
+    img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&q=80',
+    restaurant:'Biryani House', category:'veg', qty:8,
+    from:'18:30', until:'20:00', address:'Akurdi, Pune',
+    notes:'', collected:false, minutesLeft:18
+  },
+  {
+    id:6, name:'Margherita Pizza (Large)', emoji:'🍕',
+    img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&q=80',
+    restaurant:'Bella Italia', category:'bakery', qty:4,
+    from:'20:00', until:'22:30', address:'Chinchwad, Pune',
+    notes:'Thin crust.', collected:false, minutesLeft:170
+  },
+];
+
+const thanksData = [
+  { name:'Sneha Foundation', org:'NGO', avatar:'SF', msg:'The Dal Makhani from Spice Garden fed 18 children last evening. Truly grateful — this is what humanity looks like.', restaurant:'Spice Garden', verified:true },
+  { name:'Rahul Sharma', org:'Individual', avatar:'RS', msg:'Picked up croissants for my family yesterday. Delicious, fresh, and free — made our evening special. Thank you French Boulangerie!', restaurant:'French Boulangerie', verified:false },
+  { name:'Asha Seva Trust', org:'NGO', avatar:'AS', msg:'Punjab Da Dhaba donated 12 portions. Our volunteers distributed it to daily-wage workers. This platform is genuinely changing lives.', restaurant:'Punjab Da Dhaba', verified:true },
+  { name:'Priya Kelkar', org:'Individual', avatar:'PK', msg:'As a student, this helped me so much. The biryani was amazing and I\'m grateful someone thought of us. Keep doing this!', restaurant:'Biryani House', verified:false },
+];
+
+// ═══ RENDER CARDS ════════════════════════════════
+function renderCards() {
+  const grid = document.getElementById('food-grid');
+  let filtered = listings.filter(l => !l.collected);
+  if (currentFilter === 'urgent') filtered = filtered.filter(l => l.minutesLeft < 60);
+  else if (currentFilter !== 'all') filtered = filtered.filter(l => l.category === currentFilter);
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <div class="empty-icon">🍽️</div>
+      <p>Nothing available in this category right now — check back soon or try a different filter.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(l => {
+    const urg = l.minutesLeft < 30 ? 'critical' : l.minutesLeft < 70 ? 'soon' : 'ok';
+    const urgLabel = l.minutesLeft < 30
+      ? `⚡ ${l.minutesLeft}m left`
+      : l.minutesLeft < 70
+        ? `⏳ ${l.minutesLeft}m left`
+        : `✓ ${Math.floor(l.minutesLeft/60)}h ${l.minutesLeft%60}m`;
+    const catLabel = l.category === 'veg' ? '🥗 Veg'
+      : l.category === 'nonveg' ? '🍗 Non-Veg'
+      : l.category === 'sweets' ? '🍮 Sweets'
+      : '🥐 Bakery';
+    return `
+    <div class="food-card reveal">
+      <div class="food-card-img">
+        <img src="${l.img}" alt="${l.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem\'>${l.emoji}</div>'"/>
+        <div class="food-card-img-overlay"></div>
+        <span class="urgency-badge urgency-${urg}">${urgLabel}</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-title">${l.name}</div>
+        <div class="food-card-rest">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${l.restaurant} · ${l.address.split(',')[0]}
+        </div>
+        <div class="food-card-meta">
+          <span class="meta-tag">🕐 ${l.from}–${l.until}</span>
+          <span class="meta-tag">${catLabel}</span>
+        </div>
+        <div class="food-card-footer">
+          <span class="qty-badge">${l.qty} servings</span>
+          <button class="book-btn" onclick="openBook(${l.id})">Reserve →</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // trigger reveal on new cards
+  setTimeout(() => initReveal(), 50);
+}
+
+function setFilter(el, val) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  currentFilter = val;
+  renderCards();
+}
+
+// ═══ BOOKING ═════════════════════════════════════
+function openBook(id) {
+  const l = listings.find(x => x.id === id);
+  if (!l) return;
+  currentBooking = l;
+  document.getElementById('bm-title').textContent = l.emoji + ' ' + l.name;
+  document.getElementById('bm-rest').textContent = l.restaurant;
+  document.getElementById('bm-qty').textContent = l.qty + ' servings available';
+  document.getElementById('bm-time').textContent = l.from + ' – ' + l.until;
+  document.getElementById('bm-addr').textContent = l.address;
+  document.getElementById('book-modal').classList.add('open');
+}
+
+function confirmBook() {
+  if (!currentBooking) return;
+  currentBooking.collected = true;
+  updateStats(); renderCards(); renderDashboard();
+  closeModal('book-modal');
+  showToast('Reserved! Head to ' + currentBooking.restaurant + ' before ' + currentBooking.until + ' 🎉');
+}
+
+// ═══ POST FOOD ════════════════════════════════════
+function selectEmoji(el, emoji) {
+  document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedEmoji = emoji;
+}
+
+function postFood() {
+  const name = document.getElementById('f-name').value.trim();
+  const qty = document.getElementById('f-qty').value;
+  const cat = document.getElementById('f-cat').value;
+  const from = document.getElementById('f-from').value;
+  const until = document.getElementById('f-until').value;
+  const rest = document.getElementById('f-rest').value.trim();
+  const addr = document.getElementById('f-addr').value.trim();
+  const notes = document.getElementById('f-notes').value.trim();
+  if (!name || !qty || !from || !until || !rest || !addr) {
+    showToast('Please fill in all required fields');
+  }
+  // Use a placeholder food image for new posts
+  const fallbackImgs = [
+    'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80',
+    'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80',
+  ];
+  listings.push({
+    id: Date.now(), name, emoji: selectedEmoji,
+    img: fallbackImgs[Math.floor(Math.random() * fallbackImgs.length)],
+    restaurant: rest, category: cat,
+    qty: parseInt(qty), from, until, address: addr, notes, collected: false, minutesLeft: 180
+  });
+  updateStats(); renderCards(); renderDashboard();
+  showToast('Food listing posted! Communities near you will see it now ✓');
+  ['f-name','f-qty','f-from','f-until','f-rest','f-addr','f-notes'].forEach(id => document.getElementById(id).value = '');
+  showPage('home');
+}
+
+// ═══ DASHBOARD ═══════════════════════════════════
+function renderDashboard() {
+  const collected = listings.filter(l => l.collected).length;
+  const total = listings.length;
+  const kgSaved = collected * 2.5;
+  const co2 = Math.round(kgSaved * 2.5);
+  document.getElementById('d-total').textContent = total;
+  document.getElementById('d-collected').textContent = collected;
+  document.getElementById('d-kg').innerHTML = Math.round(kgSaved) + '<span style="font-size:1rem">kg</span>';
+  document.getElementById('d-co2').innerHTML = co2 + '<span style="font-size:1rem">kg</span>';
+
+  const el = document.getElementById('my-listings');
+  if (!listings.length) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><p>No listings yet.</p></div>`;
+    return;
+  }
+  el.innerHTML = listings.map(l => `
+    <div class="listing-row">
+      <div class="listing-thumb">
+        <img src="${l.img}" alt="${l.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.fontSize='1.6rem';this.parentElement.style.display='flex';this.parentElement.style.alignItems='center';this.parentElement.style.justifyContent='center';this.parentElement.textContent='${l.emoji}'"/>
+      </div>
+      <div class="listing-info">
+        <div class="listing-name">${l.name}</div>
+        <div class="listing-sub">${l.qty} servings · ${l.from}–${l.until} · ${l.address}</div>
+      </div>
+      ${l.collected
+        ? '<span class="status-pill status-collected">Collected ✓</span>'
+        : '<span class="status-pill status-active">Available</span>'}
+      ${!l.collected ? `<button class="btn btn-outline btn-sm" onclick="markCollected(${l.id})">Mark Collected</button>` : ''}
+    </div>
+  `).join('');
+}
+
+function markCollected(id) {
+  const l = listings.find(x => x.id === id);
+  if (l) { l.collected = true; renderDashboard(); renderCards(); updateStats(); showToast('Marked as collected ✓'); }
+}
+
+// ═══ STATS ═══════════════════════════════════════
+function updateStats() {
+  const collected = listings.filter(l => l.collected).length;
+  document.getElementById('stat-meals').textContent = 342 + collected;
+  document.getElementById('stat-kg').innerHTML = (128 + Math.round(collected * 2.5)) + '<span style="font-size:1rem;font-weight:600">kg</span>';
+  document.getElementById('stat-co2').innerHTML = (64 + Math.round(collected * 5)) + '<span style="font-size:1rem;font-weight:600">kg</span>';
+}
+
+// ═══ THANK YOU WALL ══════════════════════════════
+function renderThanks() {
+  document.getElementById('thanks-grid').innerHTML = thanksData.map(t => `
+    <div class="thanks-card reveal">
+      <div class="thanks-card-header">
+        <div class="thanks-avatar">${t.avatar}</div>
+        <div>
+          <div class="thanks-name">${t.name}
+            ${t.verified ? '<span class="verified-badge">✓ Verified NGO</span>' : ''}
+          </div>
+          <div class="thanks-org">${t.org}</div>
+        </div>
+      </div>
+      <div class="thanks-msg">"${t.msg}"</div>
+      <div class="thanks-rest">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        ${t.restaurant}
+      </div>
+    </div>
+  `).join('');
+  setTimeout(() => initReveal(), 50);
+}
+
+function openThanks() { document.getElementById('thanks-modal').classList.add('open'); }
+
+function submitThanks() {
+  const name = document.getElementById('t-name').value.trim();
+  const rest = document.getElementById('t-rest').value.trim();
+  const msg = document.getElementById('t-msg').value.trim();
+  if (!name || !rest || !msg) { showToast('Please fill all fields'); return; }
+  thanksData.unshift({
+    name, org:'Individual',
+    avatar: name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(),
+    msg, restaurant: rest, verified: false
+  });
+  renderThanks();
+  closeModal('thanks-modal');
+  document.getElementById('t-name').value = '';
+  document.getElementById('t-rest').value = '';
+  document.getElementById('t-msg').value = '';
+  showToast('Thank you message posted! 💚');
+}
+
+// ═══ AUTH ════════════════════════════════════════
+function openAuth(tab) { switchAuthTab(tab); document.getElementById('auth-modal').classList.add('open'); }
+function switchAuthTab(tab) {
+  document.getElementById('auth-login').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('auth-signup').style.display = tab === 'signup' ? 'block' : 'none';
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+}
+function fakeLogin() { closeModal('auth-modal'); showToast('Signed in! (Demo mode) ✓'); }
+function fakeGoogleAuth() { closeModal('auth-modal'); showToast('Signed in with Google! (Demo mode) ✓'); }
+
+// ═══ NAVIGATION ══════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  // Update both desktop nav tabs and mobile drawer tabs
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    const pages = ['home','post','dashboard','thanks'];
+    const labels = ['Browse','Post Food','Dashboard','Thank You Wall'];
+    pages.forEach((p, i) => {
+      if (t.textContent.trim() === labels[i]) t.classList.toggle('active', p === id);
+    });
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'thanks') renderThanks();
+  setTimeout(() => initReveal(), 100);
+}
+
+// ═══ MOBILE DRAWER ═══════════════════════════════
+function toggleDrawer() {
+  const drawer = document.getElementById('mobile-drawer');
+  const burger = document.getElementById('hamburger');
+  const open = drawer.classList.toggle('open');
+  burger.classList.toggle('open', open);
+}
+function closeDrawer() {
+  document.getElementById('mobile-drawer').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+// Close drawer on outside click
+document.addEventListener('click', e => {
+  const drawer = document.getElementById('mobile-drawer');
+  const burger = document.getElementById('hamburger');
+  if (drawer.classList.contains('open') && !drawer.contains(e.target) && !burger.contains(e.target)) {
+    closeDrawer();
+  }
+});
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+
+// ═══ TOAST ═══════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ═══ SCROLL REVEAL ═══════════════════════════════
+function initReveal() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  if (!els.length) return;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(el => obs.observe(el));
+}
+
+// ═══ INIT ════════════════════════════════════════
+renderCards();
+updateStats();
+
+// Animate stat counters on load
+let count = 0;
+const interval = setInterval(() => {
+  count++;
+  if (count > 40) { clearInterval(interval); return; }
+  const p = count / 40;
+  document.getElementById('stat-meals').textContent = Math.round(342 * p);
+  document.getElementById('stat-rest').textContent = Math.round(18 * p);
+}, 35);
+
+// Init scroll reveal after page load
+window.addEventListener('load', () => setTimeout(initReveal, 200));
+document.addEventListener('DOMContentLoaded', () => setTimeout(initReveal, 300));
+</script>
+</body>
+</html>
